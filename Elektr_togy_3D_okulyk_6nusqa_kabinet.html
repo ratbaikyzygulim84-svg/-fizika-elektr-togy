@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Физика және медицина | Электр тогы — 3D интерактивті оқулық</title>
+<style>
+:root{--bg:#071326;--panel:#10233d;--panel2:#142c4b;--ink:#eef6ff;--muted:#b4c7dc;--blue:#37a7ff;--cyan:#4de0dc;--gold:#ffc857;--line:#294563}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071326,#0b1c34 55%,#10294a);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:34px max(20px,calc((100% - 1180px)/2));background:radial-gradient(circle at 85% 10%,#174b80 0,transparent 36%),linear-gradient(120deg,#0b1b32,#102d50);border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);letter-spacing:.13em;font-weight:800;font-size:.78rem;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;margin:12px 0}header p{max-width:720px;color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid #37618a;border-radius:999px;padding:5px 12px;color:#d9edff;font-size:.85rem}
+.layout{max-width:1180px;margin:auto;padding:22px;display:grid;grid-template-columns:250px 1fr;gap:22px}
+nav{position:sticky;top:12px;align-self:start;background:#0d2038;border:1px solid var(--line);border-radius:18px;padding:16px}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;border-radius:9px;font-size:.93rem}nav a:hover{background:#17385b;color:white}
+main{min-width:0}.card{background:linear-gradient(145deg,#102641,#0d2038);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 14px 40px #0002}
+h2{margin:0 0 12px;font-size:1.55rem}h3{margin:18px 0 8px;color:#bfe5ff}p{color:#d1deed}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formula{font-size:1.35rem;color:var(--gold);font-weight:800;letter-spacing:.03em}
+button,.btn{background:linear-gradient(100deg,#168ce0,#16b6c5);border:0;color:white;border-radius:11px;padding:10px 15px;font-weight:750;cursor:pointer}button.secondary{background:#203e60;border:1px solid #3c648c}button:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stage{height:340px;background:radial-gradient(ellipse at center,#15385c,#08172b 72%);border:1px solid #2b5276;border-radius:16px;overflow:hidden;position:relative}
+.stage canvas{width:100%;height:100%;display:block}.hint{font-size:.9rem;color:var(--muted)}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#0a1b30;border:1px solid var(--line);padding:10px 14px;border-radius:12px;min-width:120px}.stat b{display:block;color:var(--cyan);font-size:1.2rem}
+label{display:block;margin:10px 0;color:#dcecff}input[type=range]{width:100%;accent-color:var(--cyan)}
+.quizq{padding:12px 0;border-bottom:1px solid var(--line)}.quizq label{display:flex;gap:8px;align-items:flex-start}
+.feedback{font-weight:700;margin-top:10px}.ok{color:#63e6a6}.bad{color:#ffb86b}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#173555}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:14px}nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:2px}nav strong{grid-column:1/-1}.grid2{grid-template-columns:1fr}.stage{height:300px}}
+@media print{body{background:white;color:#111}header,.card,nav{background:white;color:#111;box-shadow:none;border:1px solid #aaa}p,.muted{color:#222}.layout{display:block}nav{display:none}button{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">Интерактивті цифрлық оқу құралы · 1-тарау</div>
+ <h1>Электр тогы</h1>
+ <p>Физика және медицина: теорияны оқыңыз, электр тізбегін 3D кеңістікте зерттеңіз, виртуалды тәжірибе орындаңыз және біліміңізді тексеріңіз.</p>
+ <div class="tags"><span class="tag">Қазақша</span><span class="tag">3D модель</span><span class="tag">Виртуалды зертхана</span><span class="tag">Автоматты тест</span></div>
+</header>
+<div class="layout">
+<nav><strong>Оқулық мазмұны</strong>
+<a href="#cabinet">👤 Студент кабинеті</a>
+<a href="#theory">1. Теория</a><a href="#model">2. 3D электр тізбегі</a><a href="#builder">3. Тізбек құрастыру</a><a href="#wiring">4. Сызбаны жалғау</a><a href="#connections">5. Жалғау модельдері</a><a href="#lab">6. Виртуалды зертхана</a><a href="#medical">5. Медицинада қолданылуы</a><a href="#tasks">6. Есептер</a><a href="#quiz">7. Білімді тексеру</a><a href="#safety">8. Қауіпсіздік</a></nav>
+<main>
+
+<section class="card" id="cabinet">
+ <h2>👤 Студенттің жеке кабинеті</h2>
+ <p>Студент аты-жөнін және тобын енгізіп, оқу барысын тіркей алады. Оқытушы осы құрылғыда сақталған нәтижелерді қарай алады.</p>
+ <div class="grid2">
+  <div>
+   <h3>Студент ретінде кіру</h3>
+   <label>Студенттің аты-жөні <input id="studentName" type="text" placeholder="Мысалы: Айдана Нұрланқызы" style="width:100%;padding:11px;border-radius:9px;border:1px solid #496783;background:#081a2e;color:white"></label>
+   <label>Тобы <input id="studentGroup" type="text" placeholder="Мысалы: 110 Мейіргер ісі" style="width:100%;padding:11px;border-radius:9px;border:1px solid #496783;background:#081a2e;color:white"></label>
+   <div class="controls"><button type="button" id="studentEnter">Кабинетке кіру</button><button type="button" class="secondary" id="studentExit">Шығу</button></div>
+   <p class="hint" id="studentStatus" aria-live="polite">Жүйеге кірмегенсіз.</p>
+  </div>
+  <div>
+   <h3>Оқу барысы</h3>
+   <div id="studentWork" class="muted">Алдымен студент ретінде кіріңіз.</div>
+   <div class="controls"><button type="button" id="saveProgress">Нәтижені тіркеу</button></div>
+   <p class="hint">Тіркелген нәтиже осы браузерде сақталады. Басқа телефоннан немесе компьютерден автоматты түрде көрінбейді.</p>
+  </div>
+ </div>
+ <div class="divider" style="border-top:1px solid var(--line);margin:18px 0"></div>
+ <h3>Оқытушы панелі</h3>
+ <p class="hint">Оқытушы осы құрылғыда жиналған студент нәтижелерін көре алады. Демо-қолжетімділік коды: <b>130</b>.</p>
+ <div class="controls">
+  <input id="teacherPin" type="password" placeholder="Қолжетімділік коды" style="max-width:240px;padding:10px;border-radius:9px;border:1px solid #496783;background:#081a2e;color:white">
+  <button type="button" id="teacherEnter">Оқытушы панелін ашу</button>
+  <button type="button" class="secondary" id="exportResults">CSV жүктеу</button>
+ </div>
+ <div id="teacherPanel" style="display:none">
+  <div class="stats"><div class="stat">Тіркелген студент<b id="studentCount">0</b></div><div class="stat">Орташа тест нәтижесі<b id="averageScore">—</b></div></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Аты-жөні</th><th>Тобы</th><th>Тест</th><th>Оқу барысы</th><th>Соңғы тіркеу</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+  <button type="button" class="secondary" id="refreshResults">Жаңарту</button>
+ </div>
+ <p class="hint">Маңызды: бұл — браузер ішіндегі жергілікті демонстрациялық кабинет. Нақты онлайн жүйеде әр студент жеке аккаунтпен кіріп, нәтижелері оқытушыға әртүрлі құрылғыдан көрінуі үшін серверлік база және қауіпсіз авторизация қажет.</p>
+</section>
+
+<section class="card" id="theory"><h2>1. Электр тогы туралы негізгі түсінік</h2>
+<p><b>Электр тогы</b> — электр зарядтарының реттелген қозғалысы. Ток пайда болуы үшін еркін заряд тасымалдаушылар және электр өрісі болуы керек; тізбек тұйық болуы қажет.</p>
+<div class="grid2"><div><h3>Ток күші</h3><p>Өткізгіштің көлденең қимасы арқылы бірлік уақытта өтетін заряд мөлшері.</p><div class="formula">I = q / t</div><p class="muted">Өлшем бірлігі — ампер (А).</p></div><div><h3>Кернеу</h3><p>Электр өрісінің зарядты орын ауыстырғанда атқаратын жұмысының зарядқа қатынасы.</p><div class="formula">U = A / q</div><p class="muted">Өлшем бірлігі — вольт (В).</p></div><div><h3>Кедергі</h3><p>Өткізгіштің электр тогына қарсы әсерін сипаттайды.</p><div class="formula">R = U / I</div><p class="muted">Өлшем бірлігі — ом (Ω).</p></div><div><h3>Ом заңы</h3><p>Тізбек бөлігі үшін ток күші кернеуге тура, кедергіге кері пропорционал.</p><div class="formula">I = U / R</div></div></div>
+<h3>Өткізгіштерді жалғау</h3><table><tr><th>Тізбектей жалғау</th><th>Параллель жалғау</th></tr><tr><td>I = I₁ = I₂<br>U = U₁ + U₂<br>R = R₁ + R₂</td><td>U = U₁ = U₂<br>I = I₁ + I₂<br>1/R = 1/R₁ + 1/R₂</td></tr></table>
+</section>
+<section class="card" id="model"><h2>2. 3D электр тізбегі</h2><p>Модельді тышқанмен немесе саусақпен айналдырып көріңіз. Қосқышты басқанда тізбек тұйықталады, электрондардың қозғалысы және шамның жануы көрсетіледі.</p>
+<div class="stage" id="scene"><canvas id="three"></canvas></div>
+<div class="controls"><button id="switch">Қосқышты тұйықтау</button><button class="secondary" id="showA">Амперметрді қосу</button><button class="secondary" id="showV">Вольтметрді қосу</button><button class="secondary" id="reset">Бастапқы көрініс</button></div>
+<div class="stats"><div class="stat">Амперметр<b id="aRead">Қосылмаған</b></div><div class="stat">Вольтметр<b id="vRead">Қосылмаған</b></div></div>
+<p class="hint">Амперметр тізбекке тізбектей, ал вольтметр шамға параллель жалғанады. Құралдарды батырмалармен көрсетіп, модельді айналдырып бақылаңыз.</p>
+<div class="stats"><div class="stat">Тізбек күйі<b id="state">Ашық</b></div><div class="stat">Ток күші<b id="current">0,00 А</b></div><div class="stat">Шам<b id="lamp">Өшіп тұр</b></div></div>
+<p class="hint">Ескерту: бұл — төмен кернеулі оқу макеті. Нақты электр желісіне қоспаңыз.</p></section>
+
+<section class="card" id="builder"><h2>3.1. Тәжірибелік тапсырма: электр тізбегін құрастыр</h2>
+<p>Құралдарды төмендегі тізімнен таңдап, оқу тізбегіне қосыңыз. Әр құралдың қызметін және дұрыс жалғану тәсілін анықтаңыз.</p>
+<div class="grid2">
+ <div>
+  <h3>Құралдар жинағы</h3>
+  <div class="controls">
+   <button type="button" class="part" data-part="battery">🔋 Ток көзі</button>
+   <button type="button" class="part" data-part="lamp">💡 Шам</button>
+   <button type="button" class="part" data-part="switch">⏻ Қосқыш</button>
+   <button type="button" class="part" data-part="resistor">▰ Резистор</button>
+   <button type="button" class="part" data-part="ammeter">Ⓐ Амперметр</button>
+   <button type="button" class="part" data-part="voltmeter">Ⓥ Вольтметр</button>
+  </div>
+  <p class="hint">Батырманы басқанда құрал тізімге қосылады. Құралды алып тастау үшін тізімдегі «×» батырмасын басыңыз.</p>
+ </div>
+ <div>
+  <h3>Менің тізбегім</h3>
+  <div id="chosenParts" class="stats" style="min-height:60px"></div>
+  <div class="controls"><button type="button" id="checkBuild">Тізбекті тексеру</button><button type="button" class="secondary" id="clearBuild">Тазарту</button></div>
+  <div id="buildResult" class="feedback" aria-live="polite"></div>
+ </div>
+</div>
+<h3>Тапсырма</h3>
+<ol><li>Ток көзі, қосқыш және шамды таңдаңыз.</li><li>Амперметрді тізбектей жалғау керектігін ескеріңіз.</li><li>Вольтметрді шамға параллель жалғаңыз.</li><li>«Тізбекті тексеру» батырмасын басып, түсіндірмені оқыңыз.</li></ol>
+</section>
+
+
+<section class="card" id="wiring"><h2>3.2. Электр тізбегін сызбада өзің жалға</h2>
+<p>Төмендегі сызбада құралдардың қысқыштарын басып, сымдарды өзіңіз жалғаңыз. Алдымен бір қысқышты, содан кейін екіншісін таңдаңыз. Қайта басып, сымды өшіруге болады.</p>
+<div class="controls"><button type="button" id="wireMode">Сым жалғау режимі</button><button type="button" class="secondary" id="wireUndo">Соңғы сымды өшіру</button><button type="button" class="secondary" id="wireClear">Барлық сымды өшіру</button></div>
+<div class="stage" style="height:390px;padding:8px;background:#09182b">
+<svg id="wireSvg" viewBox="0 0 760 360" role="img" aria-label="Электр тізбегінің оқу сызбасы" style="width:100%;height:100%">
+ <defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g fill="none" stroke="#7e9ab5" stroke-width="3" stroke-dasharray="5 6">
+  <path d="M90 105 H180 M250 105 H330 M400 105 H500 M570 105 H670"/>
+  <path d="M500 105 V250 H250 V105"/>
+ </g>
+ <g fill="#e7f2ff" font-size="16" text-anchor="middle" font-weight="700">
+  <text x="135" y="65">Ток көзі</text><text x="215" y="65">Амперметр</text><text x="365" y="65">Қосқыш</text><text x="535" y="65">Шам</text><text x="375" y="300">Вольтметр</text>
+ </g>
+ <g fill="#17395a" stroke="#75b9ec" stroke-width="3">
+  <rect x="35" y="83" width="75" height="44" rx="9"/><rect x="180" y="83" width="70" height="44" rx="9"/>
+  <rect x="330" y="83" width="70" height="44" rx="9"/><rect x="500" y="83" width="70" height="44" rx="9"/>
+  <rect x="330" y="230" width="90" height="44" rx="9"/>
+ </g>
+ <g fill="#fff" font-size="23" text-anchor="middle" font-weight="800"><text x="72" y="113">＋ −</text><text x="215" y="113">A</text><text x="365" y="113">K</text><text x="535" y="113">💡</text><text x="375" y="260">V</text></g>
+ <g id="wireLines" stroke="#4de0dc" stroke-width="5" stroke-linecap="round" filter="url(#glow)"></g>
+ <g id="terminals">
+  <circle class="terminal" data-node="bp" cx="110" cy="105" r="10"/><circle class="terminal" data-node="bn" cx="35" cy="105" r="10"/>
+  <circle class="terminal" data-node="al" cx="180" cy="105" r="10"/><circle class="terminal" data-node="ar" cx="250" cy="105" r="10"/>
+  <circle class="terminal" data-node="kl" cx="330" cy="105" r="10"/><circle class="terminal" data-node="kr" cx="400" cy="105" r="10"/>
+  <circle class="terminal" data-node="ll" cx="500" cy="105" r="10"/><circle class="terminal" data-node="lr" cx="570" cy="105" r="10"/>
+  <circle class="terminal" data-node="vl" cx="330" cy="250" r="10"/><circle class="terminal" data-node="vr" cx="420" cy="250" r="10"/>
+ </g>
+</svg></div>
+<p class="hint">Оқу сызбасындағы дұрыс байланыстар: ток көзі → амперметр → қосқыш → шам → ток көзі. Вольтметр шамның екі ұшына параллель қосылады.</p>
+<div id="wireStatus" class="feedback" aria-live="polite">Бірінші қысқышты таңдаңыз.</div>
+<div class="controls"><button type="button" id="wireCheck">Жалғауды тексеру</button></div>
+</section>
+
+
+<section class="card" id="connections"><h2>3.3. Тізбектей және параллель жалғау модельдері</h2>
+<p>Екі модельді салыстырыңыз. Қосқышты өзгерткенде тізбектің жұмысын бақылаңыз.</p>
+<div class="controls"><button type="button" id="seriesTab">Тізбектей жалғау</button><button type="button" class="secondary" id="parallelTab">Параллель жалғау</button></div>
+<div class="stage" style="height:300px;padding:10px">
+<svg id="connectionSvg" viewBox="0 0 760 280" style="width:100%;height:100%" role="img" aria-label="Тізбектей немесе параллель жалғау сызбасы">
+ <g id="connWires" fill="none" stroke="#4de0dc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></g>
+ <g id="connParts" fill="#17395a" stroke="#75b9ec" stroke-width="3"></g>
+ <g id="connLabels" fill="#f3f8ff" font-size="18" text-anchor="middle" font-weight="700"></g>
+</svg></div>
+<div class="controls"><button type="button" id="connSwitch">Қосқышты тұйықтау</button></div>
+<div class="stats"><div class="stat">Жалғау түрі<b id="connType">Тізбектей</b></div><div class="stat">Тізбек күйі<b id="connState">Ашық</b></div><div class="stat">Шамдар<b id="connLamps">Өшіп тұр</b></div></div>
+<p id="connExplain" class="hint">Тізбектей жалғауда барлық элементтен бірдей ток өтеді. Бір элемент ажыратылса, бүкіл тізбек үзіледі.</p>
+</section>
+
+<section class="card" id="lab"><h2>3. Виртуалды зертхана: Ом заңын тексеру</h2><p>Кернеу мен кедергіні өзгертіңіз. Ток күшінің қалай өзгеретінін бақылаңыз.</p>
+<div class="grid2"><div><label>Кернеу: <b id="uval">12 В</b><input id="u" type="range" min="1" max="24" value="12"></label><label>Кедергі: <b id="rval">4 Ом</b><input id="r" type="range" min="1" max="24" value="4"></label></div><div class="stat">Есептелген ток<b id="ival" style="font-size:2rem">3,00 А</b><p class="muted">I = U / R</p></div></div>
+<button class="secondary" id="labreset">Мәндерді қалпына келтіру</button></section>
+<section class="card" id="medical"><h2>4. Электр тогы және медицина</h2>
+<div class="grid2"><div><h3>Электрокардиография (ЭКГ)</h3><p>ЭКГ жүректің биоэлектрлік белсенділігін тіркейді. Электродтар дене бетіндегі потенциалдар айырмасын өлшеуге мүмкіндік береді.</p></div><div><h3>Дефибриллятор</h3><p>Жүрек ырғағының кейбір өмірге қауіпті бұзылыстарында арнайы дайындықтан өткен медицина мамандары қолданатын құрылғы.</p></div><div><h3>Медициналық жабдық</h3><p>Электрмен жұмыс істейтін құрылғылардың кабелі, корпусы, қорғаныш жерлендіруі және техникалық жарамдылығы тексерілуі керек.</p></div><div><h3>Физика негізі</h3><p>Ток, кернеу, кедергі және электр қуаты туралы білім медициналық аппараттардың жұмысын түсінуге көмектеседі.</p></div></div></section>
+<section class="card" id="tasks"><h2>5. Есептер</h2>
+<h3>A деңгейі</h3><p>1) U = 24 В, R = 8 Ом. Ток күшін табыңыз.</p><p>2) I = 0,25 А, R = 40 Ом. Кернеуді табыңыз.</p>
+<h3>B деңгейі</h3><p>3) R = 8 Ом өткізгіштен I = 1,5 А ток 120 с өтеді. Бөлінетін жылуды табыңыз.</p><p>4) Қуаты 40 Вт құрылғы 300 с жұмыс істеді. Электр жұмысын табыңыз.</p>
+<h3>C деңгейі</h3><p>5) 12 Ом және 6 Ом резисторлар 12 В көзіне параллель жалғанған. Әр тармақтағы және жалпы токты табыңыз.</p>
+<details><summary>Жауаптарды көрсету</summary><p>1) 3 А. 2) 10 В. 3) 2160 Дж. 4) 12 000 Дж. 5) I₁ = 1 А; I₂ = 2 А; Iжалпы = 3 А.</p></details></section>
+<section class="card" id="quiz"><h2>6. Білімді тексеру</h2><form id="quizform">
+<div class="quizq"><b>1. Электр тогы дегеніміз не?</b><label><input type="radio" name="q1" value="a"> Зарядтардың реттелген қозғалысы</label><label><input type="radio" name="q1" value="b"> Дененің қызуы</label></div>
+<div class="quizq"><b>2. Ток күшінің өлшем бірлігі?</b><label><input type="radio" name="q2" value="a"> Вольт</label><label><input type="radio" name="q2" value="b"> Ампер</label></div>
+<div class="quizq"><b>3. Амперметр қалай жалғанады?</b><label><input type="radio" name="q3" value="a"> Тізбектей</label><label><input type="radio" name="q3" value="b"> Параллель</label></div>
+<div class="quizq"><b>4. Вольтметр қалай жалғанады?</b><label><input type="radio" name="q4" value="a"> Тізбектей</label><label><input type="radio" name="q4" value="b"> Параллель</label></div>
+<div class="quizq"><b>5. U = 12 В, R = 4 Ом болса, ток күші?</b><label><input type="radio" name="q5" value="a"> 3 А</label><label><input type="radio" name="q5" value="b"> 48 А</label></div>
+<button type="button" id="check">Нәтижені тексеру</button><button type="reset" class="secondary">Қайта орындау</button><div id="result" class="feedback" aria-live="polite"></div><div class="stats" style="margin-top:12px"><div class="stat">Соңғы нәтиже<b id="lastScore">—</b></div><div class="stat">Үздік нәтиже<b id="bestScore">—</b></div></div></form></section>
+<section class="card" id="safety"><h2>7. Электр қауіпсіздігі</h2><ul><li>Зақымдалған сымдар мен ашалары бар құрылғыларды пайдаланбаңыз.</li><li>Электр жабдығын дымқыл қолмен ұстамаңыз.</li><li>Медициналық аппаратты тек нұсқаулыққа және мекеме тәртібіне сай қолданыңыз.</li><li>Ақау байқалса, құрылғыны қолдануды тоқтатып, жауапты маманға хабарлаңыз.</li><li>Оқу макетін тек қауіпсіз, төмен кернеулі қуат көзінен пайдаланыңыз.</li></ul></section>
+</main></div>
+<footer>«Физика және медицина» · Электр тогы тарауы · Авторлық оқу материалы: Медетова Гүлім Ратбайқызы</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const canvas=document.querySelector('#three'), host=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);camera.position.set(7,6,9);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xb9e2ff,0x14243a,2));const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(4,8,5);scene.add(light);
+const mat=(color,metalness=0,roughness=.45)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+const blue=mat(0x267bd1,.35), copper=mat(0xd77a38,.55), dark=mat(0x1b2b40), glass= new THREE.MeshStandardMaterial({color:0xffe69a,emissive:0x000000,roughness:.2});
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o}
+function wire(points,color=0xd77a38){const c=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const o=new THREE.Mesh(new THREE.TubeGeometry(c,48,.055,8,false),mat(color,.4));scene.add(o);return o}
+box(2.0,.32,1.0,dark,0,-.35,0);box(.65,.18,.7,blue,-.5,-.05,0);box(.65,.18,.7,mat(0x202c3c),.5,-.05,0);
+const plus=box(.12,.14,.12,copper,-.5,.12,0),minus=box(.12,.14,.12,dark,.5,.12,0);
+wire([[-.5,.13,0],[-.5,.8,0],[-1.8,.8,0],[-1.8,.3,0]],0xd77a38);
+wire([[.5,.13,0],[.5,.8,0],[1.8,.8,0],[1.8,.3,0]],0x39a9ff);
+const bulbBase=new THREE.Mesh(new THREE.CylinderGeometry(.23,.28,.25,32),copper);bulbBase.position.set(0,.08,0);scene.add(bulbBase);
+const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,32,24),glass);bulb.position.set(0,.62,0);scene.add(bulb);
+const filament=new THREE.Mesh(new THREE.TorusGeometry(.15,.025,8,24),mat(0xffbd55,0,.3));filament.position.set(0,.62,0);scene.add(filament);
+wire([[-1.8,.3,0],[-1.1,.3,0],[-.6,.3,0]],0xd77a38);wire([[.6,.3,0],[1.1,.3,0],[1.8,.3,0]],0x39a9ff);
+const swBase=box(.9,.12,.38,blue,1.2,.25,.0);const lever=new THREE.Mesh(new THREE.BoxGeometry(.65,.09,.12),copper);lever.position.set(1.2,.55,0);scene.add(lever);
+
+// Өлшеу аспаптарының 3D макеттері: амперметр — тізбектей, вольтметр — параллель.
+function makeMeter(letter, color, x, y, z){
+ const g=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,48),mat(0xe7edf5,.15,.3));
+ body.rotation.x=Math.PI/2;g.add(body);
+ const face=new THREE.Mesh(new THREE.CircleGeometry(.34,48),mat(0xf8fbff,0,.25));
+ face.position.z=.09;g.add(face);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.35,.035,10,48),mat(color,.35,.25));
+ rim.position.z=.11;g.add(rim);
+ const needle=new THREE.Mesh(new THREE.BoxGeometry(.025,.25,.025),mat(0xd94848));
+ needle.position.set(0,.08,.13);needle.rotation.z=-.28;g.add(needle);
+ // Аспап әрпі бетке жақын орналасқан шағын белгі ретінде беріледі.
+ const labelCanvas=document.createElement('canvas');labelCanvas.width=128;labelCanvas.height=128;
+ const ctx=labelCanvas.getContext('2d');ctx.fillStyle='#173555';ctx.font='bold 74px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(letter,64,67);
+ const tex=new THREE.CanvasTexture(labelCanvas);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));
+ sprite.scale.set(.28,.28,1);sprite.position.set(0,-.18,.15);g.add(sprite);
+ g.position.set(x,y,z);g.visible=false;scene.add(g);return g;
+}
+const ammeter=makeMeter('A',0x45d6b5,-1.05,.3,.42);
+const voltmeter=makeMeter('V',0xffc857,1.05,1.42,.2);
+const vBranch1=wire([[.0,.62,0],[.0,1.42,.2],[.68,1.42,.2]],0x39a9ff);
+const vBranch2=wire([[1.42,1.42,.2],[1.85,1.42,.2],[1.85,.62,0]],0x39a9ff);
+vBranch1.visible=false;vBranch2.visible=false;
+let aOn=false,vOn=false;
+function updateMeters(){
+ ammeter.visible=aOn;voltmeter.visible=vOn;vBranch1.visible=vOn;vBranch2.visible=vOn;
+ document.querySelector('#aRead').textContent=aOn?(closed?'0,75 А':'0,00 А'):'Қосылмаған';
+ document.querySelector('#vRead').textContent=vOn?(closed?'3,0 В':'0,0 В'):'Қосылмаған';
+ document.querySelector('#showA').textContent=aOn?'Амперметрді алып тастау':'Амперметрді қосу';
+ document.querySelector('#showV').textContent=vOn?'Вольтметрді алып тастау':'Вольтметрді қосу';
+}
+document.querySelector('#showA').addEventListener('click',()=>{aOn=!aOn;updateMeters()});
+document.querySelector('#showV').addEventListener('click',()=>{vOn=!vOn;updateMeters()});
+
+const electrons=[];for(let i=0;i<18;i++){const e=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),mat(0x54dfff,0,.2));e.position.set(-1.75+(i%9)*.42,.82,((i%2)*.12)-.06);scene.add(e);electrons.push(e)}
+let closed=false,phase=0;
+function setCircuit(v){closed=v;document.querySelector('#state').textContent=v?'Тұйық':'Ашық';document.querySelector('#current').textContent=v?'0,75 А':'0,00 А';document.querySelector('#lamp').textContent=v?'Жанып тұр':'Өшіп тұр';document.querySelector('#switch').textContent=v?'Қосқышты ашу':'Қосқышты тұйықтау';bulb.material.emissive.setHex(v?0xffbd35:0x000000);bulb.material.emissiveIntensity=v?1.5:0;filament.material.emissive.setHex(v?0xffa51f:0x000000);lever.rotation.z=v?-.35:.35;lever.position.y=v?.38:.55}
+document.querySelector('#switch').addEventListener('click',()=>{setCircuit(!closed);updateMeters()});
+document.querySelector('#reset').addEventListener('click',()=>{camera.position.set(7,6,9);orbit.target.set(0,0,0);orbit.update();setCircuit(false);aOn=false;vOn=false;updateMeters()});
+updateMeters();
+function animate(){requestAnimationFrame(animate);phase+=closed?.018:0;electrons.forEach((e,i)=>{e.visible=closed;if(closed){let x=((i*.42+phase*3)%3.6)-1.8;e.position.x=x;e.position.y=.82+Math.sin(x*3)*.025}});orbit.update();renderer.render(scene,camera)}animate();
+new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(host);
+</script>
+<script>
+const u=document.querySelector('#u'),r=document.querySelector('#r');function calc(){document.querySelector('#uval').textContent=u.value+' В';document.querySelector('#rval').textContent=r.value+' Ом';document.querySelector('#ival').textContent=(u.value/r.value).toFixed(2).replace('.',',')+' А'}u.addEventListener('input',calc);r.addEventListener('input',calc);document.querySelector('#labreset').onclick=()=>{u.value=12;r.value=4;calc()};calc();
+document.querySelector('#check').onclick=()=>{const key={q1:'a',q2:'b',q3:'a',q4:'b',q5:'a'};let score=0,answered=0;for(const [q,a] of Object.entries(key)){const v=document.querySelector('input[name='+q+']:checked');if(v){answered++;if(v.value===a)score++}}const el=document.querySelector('#result');el.textContent=`Нәтиже: ${score}/5 дұрыс жауап. Жауап берілгені: ${answered}/5.`;el.className='feedback '+(score>=4?'ok':'bad');
+const pct=Math.round(score/5*100);
+try{localStorage.setItem('electricityQuizLast',String(pct));const prev=Number(localStorage.getItem('electricityQuizBest')||0);if(pct>prev)localStorage.setItem('electricityQuizBest',String(pct));}catch(e){}
+showQuizScores();
+};function showQuizScores(){let last='—',best='—';try{const l=localStorage.getItem('electricityQuizLast'),b=localStorage.getItem('electricityQuizBest');if(l!==null)last=l+'%';if(b!==null)best=b+'%';}catch(e){}document.querySelector('#lastScore').textContent=last;document.querySelector('#bestScore').textContent=best}
+showQuizScores();
+document.querySelector('#quizform').addEventListener('reset',()=>document.querySelector('#result').textContent='');
+</script>
+<script>
+
+const partNames={battery:'Ток көзі',lamp:'Шам',switch:'Қосқыш',resistor:'Резистор',ammeter:'Амперметр',voltmeter:'Вольтметр'};
+const selected=[];
+const chosen=document.querySelector('#chosenParts');
+function drawParts(){
+ chosen.innerHTML='';
+ selected.forEach((p,i)=>{
+  const el=document.createElement('div');el.className='stat';
+  const name=document.createElement('b');name.textContent=partNames[p];
+  const remove=document.createElement('button');remove.className='secondary';remove.textContent='×';remove.style.marginTop='6px';
+  remove.addEventListener('click',()=>{selected.splice(i,1);drawParts()});
+  el.append(name,remove);chosen.append(el);
+ });
+ if(!selected.length)chosen.textContent='Әзірге құрал таңдалмады';
+}
+document.querySelectorAll('.part').forEach(btn=>btn.addEventListener('click',()=>{
+ const p=btn.dataset.part;
+ if(!selected.includes(p)){selected.push(p);drawParts()}
+}));
+document.querySelector('#clearBuild').addEventListener('click',()=>{
+ selected.length=0;drawParts();document.querySelector('#buildResult').textContent='';
+});
+document.querySelector('#checkBuild').addEventListener('click',()=>{
+ const has=p=>selected.includes(p);
+ const missing=['battery','lamp','switch'].filter(p=>!has(p));
+ const result=document.querySelector('#buildResult');
+ if(missing.length){
+  result.className='feedback bad';
+  result.textContent='Тізбек толық емес. Міндетті құралдар: '+missing.map(p=>partNames[p]).join(', ')+'.';
+  return;
+ }
+ if(!has('ammeter')||!has('voltmeter')){
+  result.className='feedback bad';
+  result.textContent='Негізгі тізбек элементтері бар. Өлшеу үшін амперметр мен вольтметрді де таңдаңыз.';
+  return;
+ }
+ result.className='feedback ok';
+ result.textContent='Құралдар толық таңдалды! Есте сақтаңыз: амперметр тізбекке тізбектей, вольтметр өлшенетін шамға параллель жалғанады. Бұл тапсырма құралдардың бар-жоғын тексереді; нақты жалғау сызбасын құрастыру келесі жетілдіру кезеңінде қосылады.';
+});
+drawParts();
+
+</script>
+<script>
+
+const svg=document.querySelector('#wireSvg'), lines=document.querySelector('#wireLines'), status=document.querySelector('#wireStatus');
+const coords={bp:[110,105],bn:[35,105],al:[180,105],ar:[250,105],kl:[330,105],kr:[400,105],ll:[500,105],lr:[570,105],vl:[330,250],vr:[420,250]};
+const expected=[['bp','al'],['ar','kl'],['kr','ll'],['lr','bn'],['vl','ll'],['vr','lr']];
+const connections=[];let first=null;
+function key(a,b){return [a,b].sort().join('|')}
+function redraw(){
+ lines.innerHTML='';
+ connections.forEach(([a,b])=>{const p=coords[a],q=coords[b];const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);lines.appendChild(l)});
+ svg.querySelectorAll('.terminal').forEach(t=>{t.setAttribute('fill',t.dataset.node===first?'#ffc857':'#4de0dc');t.setAttribute('stroke','#061426');t.setAttribute('stroke-width','3')});
+}
+svg.querySelectorAll('.terminal').forEach(t=>t.addEventListener('click',()=>{
+ const n=t.dataset.node;
+ if(!first){first=n;status.textContent='Енді сымның екінші қысқышын таңдаңыз.';redraw();return}
+ if(first===n){first=null;status.textContent='Таңдау алынып тасталды. Бірінші қысқышты таңдаңыз.';redraw();return}
+ const k=key(first,n);
+ if(connections.some(c=>key(c[0],c[1])===k)){status.textContent='Бұл сым бұрын жалғанған.';first=null;redraw();return}
+ connections.push([first,n]);first=null;status.textContent='Сым жалғанды. Келесі қысқыш жұбын таңдаңыз.';redraw();
+}));
+document.querySelector('#wireUndo').addEventListener('click',()=>{connections.pop();first=null;redraw();status.textContent='Соңғы сым өшірілді.'});
+document.querySelector('#wireClear').addEventListener('click',()=>{connections.length=0;first=null;redraw();status.textContent='Сызба тазартылды. Бірінші қысқышты таңдаңыз.'});
+document.querySelector('#wireMode').addEventListener('click',()=>{first=null;redraw();status.textContent='Жалғау режимі: екі қысқышты кезекпен таңдаңыз.'});
+document.querySelector('#wireCheck').addEventListener('click',()=>{
+ const have=new Set(connections.map(c=>key(c[0],c[1])));
+ const missing=expected.filter(c=>!have.has(key(c[0],c[1])));
+ const extra=connections.filter(c=>!expected.some(e=>key(e[0],e[1])===key(c[0],c[1])));
+ if(!missing.length&&!extra.length){status.className='feedback ok';status.textContent='Өте жақсы! Барлық байланыс дұрыс: амперметр тізбектей, вольтметр шамға параллель жалғанған.'}
+ else{status.className='feedback bad';status.textContent=`Әзірге дұрыс емес. Дұрыс жалғау саны: ${expected.length}. Қате/артық сым: ${extra.length}. Жетіспейтін байланыс: ${missing.length}. Сызбаны қайта қарап, түзетіңіз.`}
+});
+redraw();
+
+</script>
+<script>
+
+const csvg=document.querySelector('#connectionSvg'),cw=document.querySelector('#connWires'),cp=document.querySelector('#connParts'),cl=document.querySelector('#connLabels');
+let connMode='series',connClosed=false;
+function drawConnection(){
+ cw.innerHTML='';cp.innerHTML='';cl.innerHTML='';
+ const line=(x1,y1,x2,y2)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','line');e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);cw.appendChild(e)};
+ const rect=(x,y,w,h,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('rx',9);cp.appendChild(e);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2+7);t.textContent=txt;cl.appendChild(t)};
+ const label=(x,y,txt)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=txt;cl.appendChild(t)};
+ const stroke=connClosed?'#4de0dc':'#7890a8';
+ if(connMode==='series'){
+  [[80,140,180,140],[260,140,330,140],[410,140,480,140],[560,140,650,140],[650,140,650,225],[650,225,80,225],[80,225,80,140]].forEach(a=>line(...a));
+  rect(30,115,50,50,'＋');rect(180,115,80,50,'Шам 1');rect(330,115,80,50,'Шам 2');rect(480,115,80,50,'Кілт');
+  label(360,265,'I = I₁ = I₂ · Rжалпы = R₁ + R₂');
+ }else{
+  [[80,140,180,140],[180,140,180,75],[180,75,540,75],[540,75,540,140],[180,140,180,215],[180,215,540,215],[540,215,540,140],[540,140,650,140],[650,140,650,225],[650,225,80,225],[80,225,80,140]].forEach(a=>line(...a));
+  rect(30,115,50,50,'＋');rect(285,50,110,50,'Шам 1');rect(285,190,110,50,'Шам 2');
+  label(360,275,'U = U₁ = U₂ · I = I₁ + I₂');
+ }
+ document.querySelector('#connType').textContent=connMode==='series'?'Тізбектей':'Параллель';
+ document.querySelector('#connState').textContent=connClosed?'Тұйық':'Ашық';
+ document.querySelector('#connLamps').textContent=connClosed?'Жанып тұр':'Өшіп тұр';
+ document.querySelector('#connSwitch').textContent=connClosed?'Қосқышты ашу':'Қосқышты тұйықтау';
+ document.querySelector('#connExplain').textContent=connMode==='series'?'Тізбектей жалғауда барлық элементтен бірдей ток өтеді. Бір элемент ажыратылса, бүкіл тізбек үзіледі.':'Параллель жалғауда тармақтардағы кернеу бірдей. Бір тармақ ажыратылса, екінші тармақ жұмысын жалғастыра алады.';
+}
+document.querySelector('#seriesTab').onclick=()=>{connMode='series';connClosed=false;drawConnection()};
+document.querySelector('#parallelTab').onclick=()=>{connMode='parallel';connClosed=false;drawConnection()};
+document.querySelector('#connSwitch').onclick=()=>{connClosed=!connClosed;drawConnection()};
+drawConnection();
+
+</script>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const read=()=>{try{return JSON.parse(localStorage.getItem('electricityStudents')||'[]')}catch(e){return []}};
+ const write=data=>localStorage.setItem('electricityStudents',JSON.stringify(data));
+ let current=null;
+ function renderStudent(){
+   if(!current){$('studentWork').textContent='Алдымен студент ретінде кіріңіз.';return;}
+   const done=['Теорияны оқыдым','3D модельді зерттедім','Тізбек құрастыруды орындадым','Виртуалды зертхананы орындадым'];
+   $('studentWork').innerHTML=done.map((x,i)=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="progressCheck" value="${x}"> ${x}</label>`).join('')+
+   `<p class="hint">Тесттің соңғы нәтижесі: <b>${localStorage.getItem('electricityQuizLast')??'Әзірге тапсырылмаған'}${localStorage.getItem('electricityQuizLast')!==null?'%':''}</b></p>`;
+   $('studentStatus').textContent='Жүйеге кірдіңіз: '+current.name+' · '+current.group;
+ }
+ $('studentEnter').onclick=()=>{
+   const name=$('studentName').value.trim(),group=$('studentGroup').value.trim();
+   if(!name||!group){$('studentStatus').textContent='Аты-жөні мен тобын толтырыңыз.';return;}
+   current={name,group};renderStudent();
+ };
+ $('studentExit').onclick=()=>{current=null;$('studentStatus').textContent='Жүйеден шықтыңыз.';$('studentWork').textContent='Алдымен студент ретінде кіріңіз.'};
+ $('saveProgress').onclick=()=>{
+   if(!current){$('studentStatus').textContent='Алдымен студент ретінде кіріңіз.';return;}
+   const checks=[...document.querySelectorAll('.progressCheck:checked')].map(x=>x.value);
+   const score=localStorage.getItem('electricityQuizLast');
+   const data=read();const idx=data.findIndex(x=>x.name.toLowerCase()===current.name.toLowerCase()&&x.group.toLowerCase()===current.group.toLowerCase());
+   const item={...current,checks,score:score===null?null:Number(score),updated:new Date().toLocaleString('kk-KZ')};
+   if(idx>=0)data[idx]=item;else data.push(item);write(data);
+   $('studentStatus').textContent='Нәтиже осы құрылғыға сәтті тіркелді.';renderTeacher();
+ };
+ function renderTeacher(){
+   const data=read();$('studentCount').textContent=data.length;
+   const scores=data.filter(x=>x.score!==null).map(x=>x.score);
+   $('averageScore').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'—';
+   $('resultsBody').innerHTML=data.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${escapeHtml(x.group)}</td><td>${x.score===null?'—':x.score+'%'}</td><td>${(x.checks||[]).length}/4</td><td>${escapeHtml(x.updated||'')}</td></tr>`).join('')||'<tr><td colspan="5">Әзірге нәтиже тіркелмеген.</td></tr>';
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ $('teacherEnter').onclick=()=>{if($('teacherPin').value==='130'){$('teacherPanel').style.display='block';renderTeacher()}else alert('Код қате. Демо-код: 130');};
+ $('refreshResults').onclick=renderTeacher;
+ $('exportResults').onclick=()=>{
+   const data=read();const rows=[['Аты-жөні','Тобы','Тест (%)','Орындалған бөлімдер','Тіркелген уақыты'],...data.map(x=>[x.name,x.group,x.score??'',(x.checks||[]).join('; '),x.updated||''])];
+   const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='elektr_togy_student_natizheleri.csv';a.click();URL.revokeObjectURL(a.href);
+ };
+})();
+</script>
+
+</body></html>
